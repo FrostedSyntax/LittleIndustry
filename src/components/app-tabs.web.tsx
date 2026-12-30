@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import {
   Tabs,
   TabList,
@@ -14,26 +15,49 @@ import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
 
 import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';
+import { GameLoopProvider } from '@/context/GameLoopContext';
+import { AlertToastBanner } from '@/components/game/AlertToastBanner';
+import { AlertsModal } from '@/components/game/modals/AlertsModal';
+import { RationsModal } from '@/components/game/modals/RationsModal';
 
 export default function AppTabs() {
+  const [isAlertRationsVisible, setIsAlertRationsVisible] = useState(false);
+
   return (
-    <Tabs>
+    <GameLoopProvider>
+      <Tabs>
       <TabSlot style={{ height: '100%' }} />
       <TabList asChild>
         <CustomTabList>
           <TabTrigger name="home" href="/" asChild>
-            <TabButton>Home</TabButton>
+            <TabButton>Industry</TabButton>
+          </TabTrigger>
+          <TabTrigger name="residential" href="/residential" asChild>
+            <TabButton>Residential</TabButton>
+          </TabTrigger>
+          <TabTrigger name="financial" href="/financial" asChild>
+            <TabButton>Financial</TabButton>
+          </TabTrigger>
+          <TabTrigger name="research" href="/research" asChild>
+            <TabButton>Research</TabButton>
           </TabTrigger>
           <TabTrigger name="explore" href="/explore" asChild>
-            <TabButton>Explore</TabButton>
+            <TabButton>City Hall</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>
     </Tabs>
+    <AlertToastBanner />
+    <AlertsModal onOpenRationsModal={() => setIsAlertRationsVisible(true)} />
+    <RationsModal
+      visible={isAlertRationsVisible}
+      onClose={() => setIsAlertRationsVisible(false)}
+    />
+    </GameLoopProvider>
   );
 }
 
-export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
+export function TabButton({ children, isFocused, ref: _ref, ...props }: TabTriggerSlotProps) {
   return (
     <Pressable {...props} style={({ pressed }) => pressed && styles.pressed}>
       <ThemedView
@@ -49,7 +73,7 @@ export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps
 
 export function CustomTabList(props: TabListProps) {
   const scheme = useColorScheme();
-  const colors = Colors[scheme === 'unspecified' ? 'light' : scheme];
+  const colors = Colors[scheme ?? 'light'];
 
   return (
     <View {...props} style={styles.tabListContainer}>
