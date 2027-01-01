@@ -36,10 +36,11 @@ As mayor of a growing city, players manage resource harvesting, refining supply 
    - Raw: Crops (Harvested by Farmers; Base building: Farm)
    - Refined: Food (Cooked by Cooks; Base building: Kitchen)
 
-### Sector Upgrades (Exponential Curves)
-- **Harvesting Speed:** Level 1-9 (`cost = Math.floor(Math.pow(level, 1.485) * 60)`)
-- **Refining Speed:** Level 1-9 (`cost = Math.floor(Math.pow(level, 1.505) * 75)`)
-- **Storage Capacity:** Level 1-10 (`cost = Math.floor(Math.pow(level, 1.45) * 50)`)
+### Sector Upgrades (Exponential Curves with Per-Sector Tier Scaling)
+- **Sector Multipliers:** Logging `1.0x`, Farming `1.15x`, Masonry `1.35x`, Smithing `1.75x`
+- **Harvesting Speed:** Level 1-9 (`cost = Math.floor(60 * Math.pow(1.85, level - 1) * sectorMultiplier)`)
+- **Refining Speed:** Level 1-9 (`cost = Math.floor(75 * Math.pow(1.85, level - 1) * sectorMultiplier)`)
+- **Storage Capacity:** Level 1-10 (`cost = Math.floor(50 * Math.pow(1.76, level - 1) * sectorMultiplier)`)
 
 ### Workers & Hunger
 - Workers consume food at day's end. If insufficient food is available, workers eat from emergency Rations. If neither is available, workers accumulate hunger and perish after 3 consecutive days.
@@ -91,7 +92,7 @@ As mayor of a growing city, players manage resource harvesting, refining supply 
 - [x] **Residential Zone (`residential.tsx`):** Houses, Apartments (+Landlords), City Parks, Grand Hotels; Resident feeding (`0.6` food/day), Hunger, Happiness (`0–100%`, amenity boost capped at `+22%`), Population growth/departure, Attractiveness, Tourists, and weekly Tax Rate stepper (`1–12G` collected every 7 days, convex happiness penalty up to `-92%`, unlocked by first Bank).
 - [x] **Financial Zone (`financial.tsx`):** City Banks (`1.25%` daily interest capped at `30G/bank`), Grand Markets (`+8%` sell price multiplier + `+4.5%` Happiness / `+4.5` Attractiveness), and Restaurants (+Chefs scaling daily dining revenue from residents & tourists).
 - [x] **Bottom Navigation & Modals:** Added dedicated `Residential`, `Financial`, and `Research` (`research.tsx`) tabs to `AppTabs`, moved `Monuments` (`monuments.tsx`, hidden route) to a top-bar pill in `GameHeader` to the left of Gold, generalized `BuildModal`, `HireModal`, `LandModal`, and `SellModal` across all zones, and integrated resident food demand, passive income, and lifetime records into City Hall.
-- [x] **City Monuments (`monuments.tsx`):** 5 sequential unique landmarks (Wooden Plaque → Stone Pile → Scrap Metal Sculpture → Bronze Statue → Gilded Pyramid) built via incremental `+10`/`+50`/`Max` resource & Gold contributions + manual Unveil step, granting permanent Attractiveness boosts (`+2/+5/+10/+16/+25`, total `+58`) with PNG artwork in `assets/game/monuments/` (`MONUMENT_IMAGES`).
+- [x] **City Monuments (`monuments.tsx`):** 7 sequential unique landmarks (Wooden Plaque → Stone Pile → Stone Arch → Scrap Metal Sculpture → Bronze Statue → Gilded Pyramid → Grand Clocktower) built via incremental `+10`/`+50`/`Max` resource & Gold contributions + manual Unveil step, granting permanent Attractiveness boosts (`+2/+4/+7/+11/+17/+26/+40`, total `+107`) with PNG artwork in `assets/game/monuments/` (`MONUMENT_IMAGES`). The Stone Arch bridges Masonry into Smithing (`150` Stone, `75` Bricks, `750` Gold), and the Grand Clocktower requires all 6 non-farming industrial resources plus Gold (`800` Wood, `650` Planks, `750` Stone, `650` Bricks, `450` Metal, `400` Beams, `15,000` Gold).
 
 ---
 

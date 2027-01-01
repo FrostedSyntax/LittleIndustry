@@ -11,6 +11,7 @@ import {
   Cog,
   Award,
   Pyramid,
+  Clock,
 } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { useGameStore } from '../store/useGameStore';
@@ -56,13 +57,19 @@ const renderMonumentPlaceholderIcon = (kind: MonumentKind, size: number, color: 
   if (kind === MonumentKind.STONE_PILE) {
     return <Mountain size={size} color={color} />;
   }
+  if (kind === MonumentKind.STONE_ARCH) {
+    return <Landmark size={size} color={color} />;
+  }
   if (kind === MonumentKind.SCRAP_METAL_SCULPTURE) {
     return <Cog size={size} color={color} />;
   }
   if (kind === MonumentKind.BRONZE_STATUE) {
     return <Award size={size} color={color} />;
   }
-  return <Pyramid size={size} color={color} />;
+  if (kind === MonumentKind.GILDED_PYRAMID) {
+    return <Pyramid size={size} color={color} />;
+  }
+  return <Clock size={size} color={color} />;
 };
 
 export default function MonumentsScreen() {
@@ -180,7 +187,7 @@ export default function MonumentsScreen() {
 
         {/* Two-Column Landscape Layout */}
         <View style={styles.columns}>
-          {/* Left Column: All 5 Monuments Gallery */}
+          {/* Left Column: All Monuments Gallery */}
           <View style={styles.leftCol}>
             {MONUMENT_ORDER.map((kind, idx) => {
               const def = MONUMENT_DEFINITIONS[kind];

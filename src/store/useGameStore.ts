@@ -139,9 +139,11 @@ const CREATE_INITIAL_RESIDENTIAL_STATE = (): ResidentialState => ({
 const CREATE_INITIAL_MONUMENTS_STATE = (): Record<MonumentKind, MonumentProgress> => ({
   [MonumentKind.WOODEN_PLAQUE]: { built: false, contributed: {} },
   [MonumentKind.STONE_PILE]: { built: false, contributed: {} },
+  [MonumentKind.STONE_ARCH]: { built: false, contributed: {} },
   [MonumentKind.SCRAP_METAL_SCULPTURE]: { built: false, contributed: {} },
   [MonumentKind.BRONZE_STATUE]: { built: false, contributed: {} },
   [MonumentKind.GILDED_PYRAMID]: { built: false, contributed: {} },
+  [MonumentKind.GRAND_CLOCKTOWER]: { built: false, contributed: {} },
 });
 
 const CREATE_INITIAL_PROJECTS_STATE = (): Record<ProjectKind, ProjectProgress> => ({
@@ -1252,7 +1254,12 @@ export const useGameStore = create<GameStore>()(
           state.projects,
           ProjectKind.BUDGET_EFFICIENCY
         );
-        const cost = CALCULATE_UPGRADE_COST(upgradeKind, currentLevel, hasBudgetEfficiency);
+        const cost = CALCULATE_UPGRADE_COST(
+          sectorKind,
+          upgradeKind,
+          currentLevel,
+          hasBudgetEfficiency
+        );
 
         if (state.resources.gold < cost) {
           return { success: false, reason: 'Insufficient Gold for this upgrade.' };

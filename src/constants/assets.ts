@@ -55,7 +55,9 @@ export const SECTOR_ICONS: Record<SectorKind, ImageSourcePropType> = {
 export const MONUMENT_IMAGES: Record<MonumentKind, ImageSourcePropType> = {
   [MonumentKind.WOODEN_PLAQUE]: require('../../assets/game/monuments/wooden_plaque.png'),
   [MonumentKind.STONE_PILE]: require('../../assets/game/monuments/stone_pile.png'),
+  [MonumentKind.STONE_ARCH]: require('../../assets/game/monuments/stone_arch.png'),
   [MonumentKind.SCRAP_METAL_SCULPTURE]: require('../../assets/game/monuments/scrap_metal_sculpture.png'),
   [MonumentKind.BRONZE_STATUE]: require('../../assets/game/monuments/bronze_statue.png'),
   [MonumentKind.GILDED_PYRAMID]: require('../../assets/game/monuments/gilded_pyramid.png'),
+  [MonumentKind.GRAND_CLOCKTOWER]: require('../../assets/game/monuments/grand_clocktower.png'),
 };

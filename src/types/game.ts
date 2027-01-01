@@ -69,9 +69,11 @@ export enum ProductionKind {
 export enum MonumentKind {
   WOODEN_PLAQUE = 'wooden_plaque',
   STONE_PILE = 'stone_pile',
+  STONE_ARCH = 'stone_arch',
   SCRAP_METAL_SCULPTURE = 'scrap_metal_sculpture',
   BRONZE_STATUE = 'bronze_statue',
   GILDED_PYRAMID = 'gilded_pyramid',
+  GRAND_CLOCKTOWER = 'grand_clocktower',
 }
 
 export enum ProjectKind {
@@ -176,6 +178,7 @@ export interface SectorConfig {
   kind: SectorKind;
   name: string;
   landPrice: number;
+  upgradeCostMultiplier: number;
   baseHarvestSpeed: number;
   harvestSpeedMultiplier: number;
   baseRefiningSpeed: number;

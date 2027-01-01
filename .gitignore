@@ -41,3 +41,8 @@ example
 # generated native folders
 /ios
 /android
+
+# ASSET REFERENCE
+/references
+
+.sessions/

@@ -46,7 +46,12 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({ visible, onClose }) 
   const isMaxHarvest = harvestLevel >= MAX_HARVEST_LEVEL;
   const harvestCost = isMaxHarvest
     ? 0
-    : CALCULATE_UPGRADE_COST(UpgradeKind.HARVESTING_SPEED, harvestLevel, hasBudgetEfficiency);
+    : CALCULATE_UPGRADE_COST(
+        selectedSector,
+        UpgradeKind.HARVESTING_SPEED,
+        harvestLevel,
+        hasBudgetEfficiency
+      );
   const currentHarvestSpeed = CALCULATE_HARVEST_SPEED(selectedSector, harvestLevel);
   const nextHarvestSpeed = isMaxHarvest
     ? currentHarvestSpeed
@@ -58,7 +63,12 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({ visible, onClose }) 
   const isMaxRefine = refineLevel >= MAX_REFINING_LEVEL;
   const refineCost = isMaxRefine
     ? 0
-    : CALCULATE_UPGRADE_COST(UpgradeKind.REFINING_SPEED, refineLevel, hasBudgetEfficiency);
+    : CALCULATE_UPGRADE_COST(
+        selectedSector,
+        UpgradeKind.REFINING_SPEED,
+        refineLevel,
+        hasBudgetEfficiency
+      );
   const currentRefineSpeed = CALCULATE_REFINING_SPEED(selectedSector, refineLevel);
   const nextRefineSpeed = isMaxRefine
     ? currentRefineSpeed
@@ -70,7 +80,12 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({ visible, onClose }) 
   const isMaxStorage = storageLevel >= MAX_STORAGE_LEVEL;
   const storageCost = isMaxStorage
     ? 0
-    : CALCULATE_UPGRADE_COST(UpgradeKind.STORAGE, storageLevel, hasBudgetEfficiency);
+    : CALCULATE_UPGRADE_COST(
+        selectedSector,
+        UpgradeKind.STORAGE,
+        storageLevel,
+        hasBudgetEfficiency
+      );
   const currentRawStorage = CALCULATE_RAW_STORAGE(selectedSector, storageLevel);
   const nextRawStorage = isMaxStorage
     ? currentRawStorage

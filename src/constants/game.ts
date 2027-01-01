@@ -202,6 +202,7 @@ export const SECTOR_CONFIGS: Record<SectorKind, SectorConfig> = {
     kind: SectorKind.LOGGING,
     name: 'Logging',
     landPrice: 15,
+    upgradeCostMultiplier: 1.0,
     baseHarvestSpeed: 0.95,
     harvestSpeedMultiplier: 1.25,
     baseRefiningSpeed: 0.8,
@@ -223,6 +224,7 @@ export const SECTOR_CONFIGS: Record<SectorKind, SectorConfig> = {
     kind: SectorKind.MASONRY,
     name: 'Masonry',
     landPrice: 45,
+    upgradeCostMultiplier: 1.35,
     baseHarvestSpeed: 0.85,
     harvestSpeedMultiplier: 1.2,
     baseRefiningSpeed: 0.65,
@@ -244,6 +246,7 @@ export const SECTOR_CONFIGS: Record<SectorKind, SectorConfig> = {
     kind: SectorKind.SMITHING,
     name: 'Smithing',
     landPrice: 75,
+    upgradeCostMultiplier: 1.75,
     baseHarvestSpeed: 0.75,
     harvestSpeedMultiplier: 1.15,
     baseRefiningSpeed: 0.5,
@@ -265,6 +268,7 @@ export const SECTOR_CONFIGS: Record<SectorKind, SectorConfig> = {
     kind: SectorKind.FARMING,
     name: 'Farming',
     landPrice: 65,
+    upgradeCostMultiplier: 1.15,
     baseHarvestSpeed: 0.8,
     harvestSpeedMultiplier: 1.25,
     baseRefiningSpeed: 0.45,
@@ -562,17 +566,19 @@ export const WORKER_DEFINITIONS: Record<UnitKind, WorkerDefinition> = {
 };
 
 export const CALCULATE_UPGRADE_COST = (
+  sector: SectorKind,
   upgradeKind: UpgradeKind,
   level: number,
   hasBudgetEfficiency: boolean = false
 ): number => {
+  const sectorMultiplier = SECTOR_CONFIGS[sector].upgradeCostMultiplier;
   let cost = 0;
   if (upgradeKind === UpgradeKind.HARVESTING_SPEED) {
-    cost = Math.floor(Math.pow(level, 1.485) * 60);
+    cost = Math.floor(60 * Math.pow(1.85, level - 1) * sectorMultiplier);
   } else if (upgradeKind === UpgradeKind.REFINING_SPEED) {
-    cost = Math.floor(Math.pow(level, 1.505) * 75);
+    cost = Math.floor(75 * Math.pow(1.85, level - 1) * sectorMultiplier);
   } else if (upgradeKind === UpgradeKind.STORAGE) {
-    cost = Math.floor(Math.pow(level, 1.45) * 50);
+    cost = Math.floor(50 * Math.pow(1.76, level - 1) * sectorMultiplier);
   }
   if (hasBudgetEfficiency) {
     return Math.round(cost * BUDGET_EFFICIENCY_COST_MULTIPLIER);
@@ -745,9 +751,11 @@ export const CALCULATE_ATTRACTIVENESS = (
 export const MONUMENT_ORDER: MonumentKind[] = [
   MonumentKind.WOODEN_PLAQUE,
   MonumentKind.STONE_PILE,
+  MonumentKind.STONE_ARCH,
   MonumentKind.SCRAP_METAL_SCULPTURE,
   MonumentKind.BRONZE_STATUE,
   MonumentKind.GILDED_PYRAMID,
+  MonumentKind.GRAND_CLOCKTOWER,
 ];
 
 export const MONUMENT_DEFINITIONS: Record<MonumentKind, MonumentDefinition> = {
@@ -763,15 +771,23 @@ export const MONUMENT_DEFINITIONS: Record<MonumentKind, MonumentDefinition> = {
     kind: MonumentKind.STONE_PILE,
     name: 'Stone Pile',
     description: 'A towering cairn of quarried stones marking the town square.',
-    attractivenessBoost: 5,
+    attractivenessBoost: 4,
     cost: { stone: 125, gold: 450 },
     accentColor: '#64748B',
+  },
+  [MonumentKind.STONE_ARCH]: {
+    kind: MonumentKind.STONE_ARCH,
+    name: 'Stone Arch',
+    description: 'A carved stone and brick archway welcoming travelers into the city.',
+    attractivenessBoost: 7,
+    cost: { stone: 150, bricks: 75, gold: 750 },
+    accentColor: '#94A3B8',
   },
   [MonumentKind.SCRAP_METAL_SCULPTURE]: {
     kind: MonumentKind.SCRAP_METAL_SCULPTURE,
     name: 'Scrap Metal Sculpture',
     description: 'An avant-garde industrial centerpiece welded from raw ore and scrap.',
-    attractivenessBoost: 10,
+    attractivenessBoost: 11,
     cost: { metal: 150, gold: 1125 },
     accentColor: '#38BDF8',
   },
@@ -779,7 +795,7 @@ export const MONUMENT_DEFINITIONS: Record<MonumentKind, MonumentDefinition> = {
     kind: MonumentKind.BRONZE_STATUE,
     name: 'Bronze Statue',
     description: 'A cast-metal monument standing atop a carved masonry pedestal.',
-    attractivenessBoost: 16,
+    attractivenessBoost: 17,
     cost: { metal: 325, stone: 200, gold: 2700 },
     accentColor: '#D97706',
   },
@@ -787,9 +803,25 @@ export const MONUMENT_DEFINITIONS: Record<MonumentKind, MonumentDefinition> = {
     kind: MonumentKind.GILDED_PYRAMID,
     name: 'Gilded Pyramid',
     description: 'A grand architectural marvel of brick, stone, and steel beams.',
-    attractivenessBoost: 25,
+    attractivenessBoost: 26,
     cost: { bricks: 500, stone: 600, beams: 300, gold: 7500 },
     accentColor: '#F59E0B',
+  },
+  [MonumentKind.GRAND_CLOCKTOWER]: {
+    kind: MonumentKind.GRAND_CLOCKTOWER,
+    name: 'Grand Clocktower',
+    description: 'A towering civic timepiece uniting every industrial craft—timber, masonry, steel, and gold.',
+    attractivenessBoost: 40,
+    cost: {
+      wood: 800,
+      planks: 650,
+      stone: 750,
+      bricks: 650,
+      metal: 450,
+      beams: 400,
+      gold: 15000,
+    },
+    accentColor: '#C084FC',
   },
 };
 
