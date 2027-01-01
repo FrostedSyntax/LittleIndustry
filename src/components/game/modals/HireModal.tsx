@@ -15,6 +15,17 @@ import {
 import { WORKER_IMAGES, RESOURCE_IMAGES } from '../../../constants/assets';
 import { ProjectKind, UnitKind, ResourceKind, ZoneKind } from '../../../types/game';
 
+const RESOURCE_LABELS: Partial<Record<ResourceKind, string>> = {
+  [ResourceKind.WOOD]: 'Wood',
+  [ResourceKind.PLANKS]: 'Planks',
+  [ResourceKind.STONE]: 'Stone',
+  [ResourceKind.BRICKS]: 'Bricks',
+  [ResourceKind.METAL]: 'Metal',
+  [ResourceKind.BEAMS]: 'Beams',
+  [ResourceKind.CROPS]: 'Crops',
+  [ResourceKind.FOOD]: 'Food',
+};
+
 interface HireModalProps {
   visible: boolean;
   onClose: () => void;
@@ -68,12 +79,20 @@ export const HireModal: React.FC<HireModalProps> = ({
     }
   };
 
-  const getRoleStatChip = (kind: UnitKind, dailyResources: number): string => {
+  const getRoleStatChip = (
+    kind: UnitKind,
+    dailyResources: number,
+    resourceCreated?: ResourceKind
+  ): string => {
     if (kind === UnitKind.LANDLORD) {
-      return `🏠 +${APARTMENT_RESIDENT_LIMIT} rooms`;
+      return `🏠 +${APARTMENT_RESIDENT_LIMIT} Rooms`;
     }
     if (kind === UnitKind.CHEF) {
       return '💰 Earns Dining Gold';
+    }
+    const resourceLabel = resourceCreated ? RESOURCE_LABELS[resourceCreated] : undefined;
+    if (resourceLabel) {
+      return `⚡ +${dailyResources} ${resourceLabel}/day`;
     }
     return `⚡ +${dailyResources}/day`;
   };
@@ -107,6 +126,12 @@ export const HireModal: React.FC<HireModalProps> = ({
                 const capacity = CALCULATE_WORKER_CAPACITY(buildings, w.kind);
                 const canHire = resources.gold >= w.hireCost && count < capacity;
                 const canFire = count > 0;
+                const workerSectorConfig = w.sectorKind ? SECTOR_CONFIGS[w.sectorKind] : undefined;
+                const isRefiner = workerSectorConfig?.refinerWorker === w.kind;
+                const rawResource = isRefiner ? workerSectorConfig?.rawResource : undefined;
+                const rawInputPerDay = isRefiner
+                  ? workerSectorConfig?.rawInputPerRefiner
+                  : undefined;
 
                 return (
                   <View key={w.kind} style={styles.card}>
@@ -129,14 +154,25 @@ export const HireModal: React.FC<HireModalProps> = ({
                         <View style={styles.statsRow}>
                           <View style={styles.statChip}>
                             <Text style={styles.statChipText}>
-                              🌾 {Number(CALCULATE_WORKER_FOOD_NEEDED(w.kind, hasNutrientOpt).toFixed(2))}/day
+                              🌾 {Number(CALCULATE_WORKER_FOOD_NEEDED(w.kind, hasNutrientOpt).toFixed(2))} Food/day
                             </Text>
                           </View>
                           <View style={styles.statChip}>
                             <Text style={styles.statChipText}>
-                              {getRoleStatChip(w.kind, w.dailyResources)}
+                              {getRoleStatChip(w.kind, w.dailyResources, w.resourceCreated)}
                             </Text>
                           </View>
+                          {rawResource && rawInputPerDay !== undefined && (
+                            <View style={[styles.statChip, styles.rawInputChip]}>
+                              <Image
+                                source={RESOURCE_IMAGES[rawResource]}
+                                style={styles.statChipIcon}
+                              />
+                              <Text style={[styles.statChipText, styles.rawInputChipText]}>
+                                -{Number(rawInputPerDay.toFixed(2))} {RESOURCE_LABELS[rawResource]}/day
+                              </Text>
+                            </View>
+                          )}
                         </View>
                       </View>
                     </View>
@@ -322,10 +358,25 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     borderRadius: RADIUS.SM,
   },
+  rawInputChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    borderWidth: 1,
+    borderColor: 'rgba(249, 115, 22, 0.35)',
+  },
+  statChipIcon: {
+    width: 11,
+    height: 11,
+    resizeMode: 'contain',
+  },
   statChipText: {
     fontSize: 10,
     fontWeight: '600',
     color: COLORS.TEXT_MUTED,
+  },
+  rawInputChipText: {
+    color: COLORS.WARNING,
   },
   costBar: {
     flexDirection: 'row',

@@ -256,7 +256,7 @@ export const SECTOR_CONFIGS: Record<SectorKind, SectorConfig> = {
     rawStorageMultiplier: 1.5,
     baseRefinedStorage: 18,
     refinedStorageMultiplier: 1.38,
-    initialLandAllocated: 10,
+    initialLandAllocated: 9,
     rawResource: ResourceKind.METAL,
     refinedResource: ResourceKind.BEAMS,
     harvesterBuilding: BuildingKind.MINE,
